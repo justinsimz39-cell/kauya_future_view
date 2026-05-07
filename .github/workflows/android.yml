@@ -1,16 +1,21 @@
 name: Build Android APK
-on: [push]
+on: [push, pull_request]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Build with Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
+        uses: Peter-L-5/buildozer-action@v2
         with:
-          command: buildozer android debug
+          buildozer_version: master
+          python_version: 3.11
+          subcommand: android debug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: kauya-app-bundle
+          name: kauya-app
           path: bin/*.apk
