@@ -1,11 +1,17 @@
 name: Build Android APK
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Build with Buildozer
         uses: Peter-L-5/buildozer-action@v2
@@ -19,4 +25,4 @@ jobs:
         with:
           name: kauya-app
           path: bin/*.apk
-      
+     
